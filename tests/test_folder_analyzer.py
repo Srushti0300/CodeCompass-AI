@@ -1,0 +1,25 @@
+import unittest
+from src.folder_analyzer import analyze_repo_structure
+
+
+class TestFolderAnalyzer(unittest.TestCase):
+
+    def test_total_files(self):
+        result = analyze_repo_structure(["README.md", "src/main.py"])
+        self.assertEqual(result["total_files"], 2)
+
+    def test_total_folders(self):
+        result = analyze_repo_structure(
+            ["src/main.py", "src/utils/helper.py"]
+        )
+        self.assertEqual(result["total_folders"], 2)
+
+    def test_file_types(self):
+        result = analyze_repo_structure(
+            ["main.py", "README.md", "test.py"]
+        )
+        self.assertEqual(result["file_types"]["py"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
