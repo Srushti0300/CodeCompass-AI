@@ -27,4 +27,5 @@ Python, FastAPI, Streamlit, RAG
 \## Status
 
 Currently in development.
-
+- [x] Repository folder structure analysis
+- [x] File type counting
