@@ -40,6 +40,9 @@ CodeCompass AI aims to simplify this process through automated repository analys
 - [x] Source File Retrieval
 - [x] Folder Structure Analysis
 - [x] File Type Analysis
+- [x] Repository summary generation
+- [x] Total file and folder count
+- [x] File type distribution
 
 ### Planned Features
 
