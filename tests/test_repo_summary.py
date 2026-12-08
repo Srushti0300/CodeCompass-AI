@@ -24,3 +24,16 @@ class TestRepoSummary(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_summary_language(self):
+    repo_info = {
+        "name": "test/repo",
+        "description": "Testing",
+        "stars": 5,
+        "language": "Python"    
+    }
+
+    result = generate_repo_summary(repo_info, [])
+
+    self.assertEqual(result["language"], "Python")
+    self.assertEqual(result["stars"], 5)
