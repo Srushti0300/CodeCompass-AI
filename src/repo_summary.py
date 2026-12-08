@@ -15,5 +15,6 @@ def generate_repo_summary(repo_info, file_paths):
         "language": repo_info.get("language"),
         "total_files": structure["total_files"],
         "total_folders": structure["total_folders"],
-        "file_types": structure["file_types"]
+        "file_types": structure["file_types"],
+        "language_label": repo_info.get("language") or "Not specified"
     }
