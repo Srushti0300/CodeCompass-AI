@@ -37,3 +37,15 @@ def test_summary_language(self):
 
     self.assertEqual(result["language"], "Python")
     self.assertEqual(result["stars"], 5)
+
+    def test_language_label(self):
+        repo_info = {
+            "name": "test/repo",
+            "description": "Test",
+            "stars": 0,
+            "language": None
+        }
+
+        result = generate_repo_summary(repo_info, [])
+
+        self.assertEquale(result["language_label"], "Not specified")
