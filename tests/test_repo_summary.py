@@ -75,3 +75,18 @@ def test_summary_language(self):
         result = generate_repo_summary(repo_info, files)
 
         self.assertEquale(result["total_folder"], 2)
+
+    def test_file_type_distribution(self):
+        repo_info = {
+            "name": "test/repo",
+            "description": "Test",
+            "stars": 0,
+            "language": "Python"
+        }
+
+        files = ["main.py", "app.py", "README.md"]
+
+        result = generate_repo_summary(repo_info, files)
+
+        self.assertEquale(result["file_types"]["py"], 2)
+        self.assertEquale(result["fie_types"]["md"], 1)
