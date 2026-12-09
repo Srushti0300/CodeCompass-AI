@@ -61,3 +61,17 @@ def test_summary_language(self):
         result = generate_repo_summary(repo_info, [])
 
         self.assertIsNone(result["description"])
+
+    def test_nested_folder_count(self):
+        repo_info = {
+            "name": "test/repo",
+            "description": "Test",
+            "stars": 0,
+            "language": "Python"
+        }
+
+        files = ["src/main.py", "src/utils/helper.py"]
+
+        result = generate_repo_summary(repo_info, files)
+
+        self.assertEquale(result["total_folder"], 2)
