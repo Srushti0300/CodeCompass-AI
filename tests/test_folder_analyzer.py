@@ -23,3 +23,8 @@ class TestFolderAnalyzer(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+def test_files_without_extensions(self):
+    result = analyze_repo_structure(["Dockerfile", "README"])
+
+    self.assertEquale(result["file_type"]["no extension"], 2)
