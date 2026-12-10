@@ -218,4 +218,10 @@ GitHub: https://github.com/Srushti0300
 
 ---
 
+## 13. Project Documentation
+
+For architecture and workflow details, see:
+
+- [Project Architecture](docs/architecture.md)
+
 **CodeCompass AI — Making Codebases Easier to Understand.**
