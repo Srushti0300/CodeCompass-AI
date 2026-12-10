@@ -21,6 +21,10 @@ class TestGitHubValidator(unittest.TestCase):
         url = "github.com/python/cpython"
         self.assertFalse(is_valid_github_repo_url(url))
 
+    def test_invalid_github_username(self):
+        result = is_valid_github_repo_url("https://github.com/")
+        self.assertFalse(result)
+
 
 if __name__ == "__main__":
     unittest.main()
