@@ -45,6 +45,7 @@ CodeCompass AI aims to simplify this process through automated repository analys
 - [x] File type distribution
 - [x] Display repository name, description, stars, and programming languages.
 - [x] Shows total files, total folders, and file type distribution.
+- [x] - Automated repository structure analysis.
 
 ### Planned Features
 
