@@ -225,4 +225,7 @@ For architecture and workflow details, see:
 
 - [Project Architecture](docs/architecture.md)
 
+## Project Status
+CodeCompass AI is actively under devlopment. New features, improvements, and tests are being added regularly.
+
 **CodeCompass AI — Making Codebases Easier to Understand.**
