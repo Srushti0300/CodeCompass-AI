@@ -143,6 +143,12 @@ CodeCompass-AI/
 
 ## 8. Installation and Setup
 
+## Requirements
+
+- Python 3.10 or higher
+- pip
+- Git
+
 ### Step 1: Clone the Repository
 
 ```bash
