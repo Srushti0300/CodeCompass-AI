@@ -28,3 +28,10 @@ def test_files_without_extensions(self):
     result = analyze_repo_structure(["Dockerfile", "README"])
 
     self.assertEquale(result["file_type"]["no extension"], 2)
+
+def test_empty_repository(self):
+    result = analyze_repo_structure([])
+
+    self.assertEquale(result["total_files"], 0)
+    self.assertEquale(result["total_folders"], 0)
+    self.assertEquale(result["file_types"], {})
