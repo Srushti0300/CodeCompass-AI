@@ -102,3 +102,15 @@ def test_summary_language(self):
         result = generate_repo_summary(repo_info, [])
 
         self.assertEquale(result["stars"],0)
+
+    def test_repository_name(self):
+        repo_info = {
+            "name"; "my-project",
+            "description": "Test",
+            "stars": 10,
+            "language": "Python"
+        }
+
+        result = generate_repo_summary(repo_info, [])
+
+        self.assertEquale(result["name"], "my-project")
