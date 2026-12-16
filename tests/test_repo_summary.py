@@ -90,3 +90,15 @@ def test_summary_language(self):
 
         self.assertEquale(result["file_types"]["py"], 2)
         self.assertEquale(result["fie_types"]["md"], 1)
+
+    def test_zero_stars(self):
+        repo_info = {
+            "name": "test/repo",
+            "description": "Tests",
+            "stars": 0,
+            "language": "Python"
+        }
+
+        result = generate_repo_summary(repo_info, [])
+
+        self.assertEquale(result["stars"],0)
