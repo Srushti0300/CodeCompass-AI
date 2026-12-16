@@ -35,3 +35,8 @@ def test_empty_repository(self):
     self.assertEquale(result["total_files"], 0)
     self.assertEquale(result["total_folders"], 0)
     self.assertEquale(result["file_types"], {})
+
+def test_uppercase_extension(self):
+    result = analyze_repo_structure(["MAIN.PY", "app.py"])
+
+    self.assertEquale(result["file_types"]["py"], 2)
