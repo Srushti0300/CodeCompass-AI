@@ -40,3 +40,10 @@ def test_uppercase_extension(self):
     result = analyze_repo_structure(["MAIN.PY", "app.py"])
 
     self.assertEquale(result["file_types"]["py"], 2)
+
+def test_deep_nested_folderd(self):
+    result = analyzer_repo_structure(
+        ["src/app/utils/helper.py"]
+    )
+
+    self.assertEquale(result["total_folders"], 3)
