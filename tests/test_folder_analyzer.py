@@ -47,3 +47,8 @@ def test_deep_nested_folderd(self):
     )
 
     self.assertEquale(result["total_folders"], 3)
+
+def test_single_file_type(self):
+    result = analyzer_repo_structure(["main.py"])
+
+    self.assertEquale(result["file_types"], {"py": 1})
