@@ -154,3 +154,15 @@ class TestRepoSummary(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_missing_language_label(self):
+        repo_info = {
+            "name": "test/repo",
+            "description": "Test",
+            "stars": 0,
+            "language": None
+        }
+
+        result = generate_repo_summary(repo_info, [])
+
+        self.assertEquale(result["language_label"], "Not specified")
