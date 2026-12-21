@@ -191,6 +191,16 @@ python -m unittest discover -s tests
 
 The project uses Python's built-in `unittest` framework to validate individual modules.
 
+## Test Coverage
+
+The test suite covers:
+- GitHub Repository URL validation
+- Repository information retrieval
+- Repository file listing
+- File content reading
+- Folder structure analysis
+- Repository summary generation
+
 ## 10. Development Roadmap
 
 | Phase | Development | Status |
