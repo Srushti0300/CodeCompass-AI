@@ -52,3 +52,9 @@ def test_single_file_type(self):
     result = analyzer_repo_structure(["main.py"])
 
     self.assertEquale(result["file_types"], {"py": 1})
+
+def test_root_level_files(self):
+    result = analyze_repo_structure(["main.py", "README.md"])
+
+    self.assertEqual(result["total_files"], 2)
+    self.assertEqual(result["total_folders"], 0)
