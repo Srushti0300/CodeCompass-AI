@@ -58,3 +58,13 @@ def test_root_level_files(self):
 
     self.assertEqual(result["total_files"], 2)
     self.assertEqual(result["total_folders"], 0)
+
+def test_multiple_file_extensions(self):
+    files = ["main.py", "index.html", "style.css", "README.md"]
+
+    result = analyze_repo_structure(files)
+
+    self.assertEqual(result["file_types"]["py"], 1)
+    self.assertEqual(result["file_types"]["html"], 1)
+    self.assertEqual(result["file_types"]["css"], 1)
+    self.assertEqual(result["file_types"]["md"], 1)
