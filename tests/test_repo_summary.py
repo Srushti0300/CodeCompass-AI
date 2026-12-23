@@ -166,3 +166,15 @@ if __name__ == "__main__":
         result = generate_repo_summary(repo_info, [])
 
         self.assertEquale(result["language_label"], "Not specified")
+
+    def test_missing_description(self):
+        repo_info = {
+            "name": "test/repo",
+            "description": None,
+            "stars": 10,
+            "language": "Python"
+        }
+
+        result = generate_repo_summary(repo_info, [])
+
+        self.assertIsNone(result["description"])
