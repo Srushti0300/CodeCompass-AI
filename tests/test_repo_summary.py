@@ -1,6 +1,4 @@
-
 import unittest
-
 from src.repo_summary import generate_repo_summary
 
 
@@ -14,16 +12,14 @@ class TestRepoSummary(unittest.TestCase):
             "language": "Python"
         }
 
-        files = ["README.md", "src/main.py"]
-        result = generate_repo_summary(repo_info, files)
+        result = generate_repo_summary(repo_info, ["README.md", "src/main.py"])
 
         self.assertEqual(result["name"], "python/cpython")
         self.assertEqual(result["total_files"], 2)
         self.assertEqual(result["total_folders"], 1)
 
     def test_missing_repo_info(self):
-        result = generate_repo_summary(None, [])
-        self.assertIsNone(result)
+        self.assertIsNone(generate_repo_summary(None, []))
 
     def test_empty_file_list(self):
         repo_info = {
@@ -70,8 +66,10 @@ class TestRepoSummary(unittest.TestCase):
             "language": "Python"
         }
 
-        files = ["src/main.py", "src/utils/helper.py"]
-        result = generate_repo_summary(repo_info, files)
+        result = generate_repo_summary(
+            repo_info,
+            ["src/main.py", "src/utils/helper.py"]
+        )
 
         self.assertEqual(result["total_folders"], 2)
 
@@ -83,8 +81,10 @@ class TestRepoSummary(unittest.TestCase):
             "language": "Python"
         }
 
-        files = ["main.py", "app.py", "README.md"]
-        result = generate_repo_summary(repo_info, files)
+        result = generate_repo_summary(
+            repo_info,
+            ["main.py", "app.py", "README.md"]
+        )
 
         self.assertEqual(result["file_types"]["py"], 2)
         self.assertEqual(result["file_types"]["md"], 1)
@@ -157,8 +157,10 @@ class TestRepoSummary(unittest.TestCase):
             "language": "Python"
         }
 
-        files = ["main.py", "README.md", "requirements.txt"]
-        result = generate_repo_summary(repo_info, files)
+        result = generate_repo_summary(
+            repo_info,
+            ["main.py", "README.md", "requirements.txt"]
+        )
 
         self.assertEqual(result["total_files"], 3)
 
