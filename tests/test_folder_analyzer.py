@@ -68,3 +68,13 @@ def test_multiple_file_extensions(self):
     self.assertEqual(result["file_types"]["html"], 1)
     self.assertEqual(result["file_types"]["css"], 1)
     self.assertEqual(result["file_types"]["md"], 1)
+
+def test_language_detection(self):
+    files = ["main.py", "app.js", "index.html", "style.css"]
+
+    result = analyze_repo_structure(files)
+
+    self.assertEquale(result["languages"]["Python"], 1)
+    self.assertEquale(result["languages"]["Javascript"], 1)
+    self.assertEquale(result["languages"]["HTML"], 1)
+    self.assertEquale(result["languages"]["CSS"], 1)
