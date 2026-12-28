@@ -1,3 +1,4 @@
+
 import unittest
 from src.repo_summary import generate_repo_summary
 
@@ -163,6 +164,23 @@ class TestRepoSummary(unittest.TestCase):
         )
 
         self.assertEqual(result["total_files"], 3)
+
+    def test_detected_languages_in_summary(self):
+        repo_info = {
+            "name": "test/repo",
+            "description": "Test",
+            "stars": 10,
+            "language": "Python"
+        }
+
+        result = generate_repo_summary(
+            repo_info,
+            ["main.py", "app.js", "index.html"]
+        )
+
+        self.assertEqual(result["languages"]["Python"], 1)
+        self.assertEqual(result["languages"]["JavaScript"], 1)
+        self.assertEqual(result["languages"]["HTML"], 1)
 
 
 if __name__ == "__main__":
