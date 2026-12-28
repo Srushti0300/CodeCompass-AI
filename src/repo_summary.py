@@ -9,12 +9,13 @@ def generate_repo_summary(repo_info, file_paths):
     structure = analyze_repo_structure(file_paths)
 
     return {
-        "name": repo_info.get("name"),
-        "description": repo_info.get("description"),
-        "stars": repo_info.get("stars"),
-        "language": repo_info.get("language"),
-        "total_files": structure["total_files"],
-        "total_folders": structure["total_folders"],
-        "file_types": structure["file_types"],
-        "language_label": repo_info.get("language") or "Not specified"
-    }
+            "name": repo_info.get("name"),
+            "description": repo_info.get("description"),
+            "stars": repo_info.get("stars"),
+            "language": repo_info.get("language"),
+            "total_files": structure["total_files"],
+            "total_folders": structure["total_folders"],
+            "file_types": structure["file_types"],
+            "languages": structure["languages"],
+            "language_label": repo_info.get("language") or "Not specified"
+        }
