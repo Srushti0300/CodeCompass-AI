@@ -78,3 +78,12 @@ def test_language_detection(self):
     self.assertEquale(result["languages"]["Javascript"], 1)
     self.assertEquale(result["languages"]["HTML"], 1)
     self.assertEquale(result["languages"]["CSS"], 1)
+
+def test_file_type_percentages(self):
+    files = ["main.py", "app.py", "README.md", "index.html"]
+
+    result = analyze_repo_structure(files)
+
+    self.assertEqual(result["file_type_percentages"]["py"], 50.0)
+    self.assertEqual(result["file_type_percentages"]["md"], 25.0)
+    self.assertEqual(result["file_type_percentages"]["html"], 25.0)
